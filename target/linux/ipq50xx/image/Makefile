@@ -5,12 +5,9 @@ ifeq ($(SUBTARGET),arm)
   KERNEL_LOADADDR := 0x41208000
   DTS_CPPFLAGS-y += -D__ARM32__
 else
-  KERNEL_LOADADDR := 0x41080000
+  KERNEL_LOADADDR := 0x41000000
   DTS_CPPFLAGS-y += -D__AARCH64__
 endif
-
-DTS_CPPFLAGS-y += -D__IPQ_MEM_PROFILE_256_MB__
-DTS_CPPFLAGS-$(CONFIG_ATH11K_MEM_PROFILE_256M) += -DCONFIG_ATH11K_MEM_PROFILE_256M
 
 define Device/Default
   PROFILES := Default
@@ -68,7 +65,6 @@ define Device/redmi_ax3000
   DEVICE_DTS_CONFIG := config@mp02.1
   IMAGES := nand-factory.ubi
   DEVICE_PACKAGES := \
-	ATH11K_MEM_PROFILE_256M \
 	ath11k-firmware-ipq5018 \
 	ath11k-firmware-qcn6122 \
 	ipq-wifi-redmi_ax3000
@@ -86,11 +82,67 @@ define Device/xiaomi_cr881x
   DEVICE_DTS_CONFIG := config@mp03.3
   IMAGES := nand-factory.ubi
   DEVICE_PACKAGES := \
-	ATH11K_MEM_PROFILE_256M \
 	ath11k-firmware-ipq5018 \
 	ath11k-firmware-qcn6122 \
 	ipq-wifi-xiaomi_cr881x
 endef
 TARGET_DEVICES += xiaomi_cr881x
+
+define Device/xiaomi_ax3000
+  $(call Device/FitImage)
+  $(call Device/UbiFit)
+  SOC := ipq5018
+  DEVICE_DTS := ipq5018-ax3000
+  DEVICE_VENDOR := Xiaomi
+  DEVICE_MODEL := AX3000
+  DEVICE_VARIANT := (v1 baseline)
+  BLOCKSIZE := 128k
+  PAGESIZE := 2048
+  DEVICE_DTS_CONFIG := config@mp02.1
+  IMAGES := nand-factory.ubi
+  DEVICE_PACKAGES := \
+	ath11k-firmware-ipq5018 \
+	ath11k-firmware-qcn6122 \
+	ipq-wifi-redmi_ax3000
+endef
+TARGET_DEVICES += xiaomi_ax3000
+
+define Device/xiaomi_ax3000_v2
+  $(call Device/FitImage)
+  $(call Device/UbiFit)
+  SOC := ipq5018
+  DEVICE_DTS := ipq5018-ax3000-v2
+  DEVICE_VENDOR := Xiaomi
+  DEVICE_MODEL := AX3000
+  DEVICE_VARIANT := (v2 switch initvals)
+  BLOCKSIZE := 128k
+  PAGESIZE := 2048
+  DEVICE_DTS_CONFIG := config@mp02.1
+  IMAGES := nand-factory.ubi
+  DEVICE_PACKAGES := \
+	ath11k-firmware-ipq5018 \
+	ath11k-firmware-qcn6122 \
+	ipq-wifi-redmi_ax3000
+endef
+TARGET_DEVICES += xiaomi_ax3000_v2
+
+define Device/xiaomi_ax3000_v3
+  $(call Device/FitImage)
+  $(call Device/UbiFit)
+  SOC := ipq5018
+  DEVICE_DTS := ipq5018-ax3000-v3
+  DEVICE_VENDOR := Xiaomi
+  DEVICE_MODEL := AX3000
+  DEVICE_VARIANT := (v3 reset active-high)
+  BLOCKSIZE := 128k
+  PAGESIZE := 2048
+  DEVICE_DTS_CONFIG := config@mp02.1
+  IMAGES := nand-factory.ubi
+  DEVICE_PACKAGES := \
+	ath11k-firmware-ipq5018 \
+	ath11k-firmware-qcn6122 \
+	ipq-wifi-redmi_ax3000
+endef
+TARGET_DEVICES += xiaomi_ax3000_v3
 
 $(eval $(call BuildImage))
