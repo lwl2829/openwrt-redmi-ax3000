@@ -18,11 +18,10 @@ jobs:
 
       - name: Install dependencies
         run: |
-          sudo add-apt-repository -y ppa:npalix/coccinelle || true
           sudo apt update
-          sudo apt install build-essential clang flex g++ gawk gcc-multilib gettext \
-            git libncurses-dev libssl-dev python3-distutils rsync unzip zlib1g-dev \
-            coccinelle
+          sudo apt install -y build-essential clang flex g++ gawk gcc-multilib gettext \
+            git libncurses-dev libssl-dev python3-distutils rsync unzip zlib1g-dev
+          sudo apt install -y coccinelle || echo "coccinelle not available, continuing"
 
       - name: Checkout
         uses: actions/checkout@v4
