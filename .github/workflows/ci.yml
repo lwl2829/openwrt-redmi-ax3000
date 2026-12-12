@@ -86,7 +86,12 @@ jobs:
       - name: Dump real error on failure
         if: failure()
         run: |
-          make -j1 V=s package/kernel/mac80211/clean package/kernel/mac80211/compile 2>&1 | tail -200
+          echo "=========== ath10k-ct ==========="
+          make -j1 V=s package/kernel/ath10k-ct/compile 2>&1 | tail -60
+          echo "=========== mt76 ==========="
+          make -j1 V=s package/kernel/mt76/compile 2>&1 | tail -60
+          echo "=========== target/linux install (DTB + image) ==========="
+          make -j1 V=s target/linux/install 2>&1 | tail -180
 
       - name: Upload bin to artifacts
         uses: actions/upload-artifact@v4
