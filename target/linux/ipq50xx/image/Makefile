@@ -5,9 +5,12 @@ ifeq ($(SUBTARGET),arm)
   KERNEL_LOADADDR := 0x41208000
   DTS_CPPFLAGS-y += -D__ARM32__
 else
-  KERNEL_LOADADDR := 0x41000000
+  KERNEL_LOADADDR := 0x41080000
   DTS_CPPFLAGS-y += -D__AARCH64__
 endif
+
+DTS_CPPFLAGS-y += -D__IPQ_MEM_PROFILE_256_MB__
+DTS_CPPFLAGS-$(CONFIG_ATH11K_MEM_PROFILE_256M) += -DCONFIG_ATH11K_MEM_PROFILE_256M
 
 define Device/Default
   PROFILES := Default
@@ -65,6 +68,7 @@ define Device/redmi_ax3000
   DEVICE_DTS_CONFIG := config@mp02.1
   IMAGES := nand-factory.ubi
   DEVICE_PACKAGES := \
+	ATH11K_MEM_PROFILE_256M \
 	ath11k-firmware-ipq5018 \
 	ath11k-firmware-qcn6122 \
 	ipq-wifi-redmi_ax3000
@@ -82,6 +86,7 @@ define Device/xiaomi_cr881x
   DEVICE_DTS_CONFIG := config@mp03.3
   IMAGES := nand-factory.ubi
   DEVICE_PACKAGES := \
+	ATH11K_MEM_PROFILE_256M \
 	ath11k-firmware-ipq5018 \
 	ath11k-firmware-qcn6122 \
 	ipq-wifi-xiaomi_cr881x
@@ -101,6 +106,7 @@ define Device/xiaomi_ax3000
   DEVICE_DTS_CONFIG := config@mp02.1
   IMAGES := nand-factory.ubi
   DEVICE_PACKAGES := \
+	ATH11K_MEM_PROFILE_256M \
 	ath11k-firmware-ipq5018 \
 	ath11k-firmware-qcn6122 \
 	ipq-wifi-redmi_ax3000
@@ -120,6 +126,7 @@ define Device/xiaomi_ax3000_v2
   DEVICE_DTS_CONFIG := config@mp02.1
   IMAGES := nand-factory.ubi
   DEVICE_PACKAGES := \
+	ATH11K_MEM_PROFILE_256M \
 	ath11k-firmware-ipq5018 \
 	ath11k-firmware-qcn6122 \
 	ipq-wifi-redmi_ax3000
@@ -139,6 +146,7 @@ define Device/xiaomi_ax3000_v3
   DEVICE_DTS_CONFIG := config@mp02.1
   IMAGES := nand-factory.ubi
   DEVICE_PACKAGES := \
+	ATH11K_MEM_PROFILE_256M \
 	ath11k-firmware-ipq5018 \
 	ath11k-firmware-qcn6122 \
 	ipq-wifi-redmi_ax3000
